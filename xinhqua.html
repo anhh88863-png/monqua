@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm người yêu anh nhé? 💗</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdce9, #fff1f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 500px;
+      background: white;
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(255, 105, 150, 0.2);
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e84f87;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #666;
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .compliment {
+      font-size: 21px;
+      font-weight: bold;
+      color: #d94379;
+      min-height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      margin: 6px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .next {
+      background: #ff6b9d;
+      color: white;
+    }
+
+    .yes {
+      background: #ff5c91;
+      color: white;
+      font-weight: bold;
+    }
+
+    .think {
+      background: #eee;
+      color: #555;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+    }
+
+    #question {
+      display: none;
+    }
+
+    #answer {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #e84f87;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      animation: fly 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="emoji">🌷</div>
+
+    <h1>Gửi em</h1>
+
+    <p id="intro">
+      Anh chỉ muốn nói một điều thôi...
+    </p>
+
+    <div class="compliment" id="compliment">
+      Em xinh thật đấy.
+    </div>
+
+    <button class="next" id="nextBtn" onclick="nextText()">
+      Còn nữa 👀
+    </button>
+
+    <div id="question">
+
+      <div class="emoji">🥺</div>
+
+      <h1>Làm người yêu anh nhé?</h1>
+
+      <p>
+        Anh nghiêm túc đấy.
+      </p>
+
+      <button class="yes" onclick="yes()">
+        Đồng ý 💗
+      </button>
+
+      <button class="think" onclick="think()">
+        Để em suy nghĩ 😳
+      </button>
+
+      <div id="answer"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const texts = [
+      "Em xinh thật đấy.",
+      "Mà còn đáng yêu nữa.",
+      "Nói chung là... anh thích em."
+    ];
+
+    let index = 0;
+
+    function nextText() {
+
+      index++;
+
+      if (index < texts.length) {
+
+        document.getElementById("compliment").innerText =
+          texts[index];
+
+        createHearts();
+
+      } else {
+
+        document.getElementById("compliment").style.display = "none";
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("question").style.display = "block";
+
+        createHearts();
+      }
+    }
+
+    function yes() {
+
+      document.getElementById("answer").innerText =
+        "Vậy từ hôm nay anh có người yêu rồi nhé 😳💗";
+
+      createManyHearts();
+    }
+
+    function think() {
+
+      document.getElementById("answer").innerText =
+        "Ừm... anh đợi được 😌💗";
+    }
+
+    function createHearts() {
+
+      for (let i = 0; i < 5; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerText = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize =
+          (18 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+
+    function createManyHearts() {
+
+      for (let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+          createHearts();
+        }, i * 100);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
